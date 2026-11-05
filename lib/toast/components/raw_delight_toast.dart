@@ -69,14 +69,14 @@ class RawDelightToastState extends State<RawDelightToast> {
             begin: Offset.zero,
             end: widget.snackbarPosition == DelightSnackbarPosition.top
                 ? const Offset(0, -3)
-                : const Offset(-1, 0),
+                : const Offset(0, 3),
           ),
       ],
       child: Dismissible(
         key: UniqueKey(),
         direction: widget.snackbarPosition == DelightSnackbarPosition.top
             ? DismissDirection.up
-            : DismissDirection.horizontal,
+            : DismissDirection.down,
         onDismissed: (direction) {
           widget.onRemove();
         },
