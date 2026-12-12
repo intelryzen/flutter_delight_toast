@@ -12,6 +12,8 @@ class RawDelightToast extends StatefulWidget {
   final Function() getscaleFactor;
   final Function() getPosition;
   final double? maxWidth;
+  final double topOffset;
+  final double bottomOffset;
 
   final Function() onRemove;
 
@@ -27,6 +29,8 @@ class RawDelightToast extends StatefulWidget {
     this.animationCurve,
     required this.getscaleFactor,
     this.maxWidth,
+    this.topOffset = 0.0,
+    this.bottomOffset = 0.0,
   });
 
   @override
@@ -90,10 +94,12 @@ class RawDelightToastState extends State<RawDelightToast> {
     // 시스템 UI(상태바/노치/홈 인디케이터) 높이를 고려하여 위치 계산.
     // iOS는 상태바 ~47pt, Android는 ~24dp, macOS/desktop은 0으로 플랫폼별
     // 차이를 자동 보정한다. 시스템 UI 바로 다음에 약간의 여백(gap)만 둔다.
+    // topOffset/bottomOffset을 Dismissible 바깥인 AnimatedPositioned에 적용해
+    // 여백 영역의 터치 이벤트가 뒤쪽 위젯으로 통과하도록 한다.
     const gap = 8.0;
     final viewPadding = MediaQuery.viewPaddingOf(context);
-    final topInset = viewPadding.top + gap;
-    final bottomInset = viewPadding.bottom + gap;
+    final topInset = viewPadding.top + gap + widget.topOffset;
+    final bottomInset = viewPadding.bottom + gap + widget.bottomOffset;
     return AnimatedPositioned(
       duration: Duration(milliseconds: widget.animationDuration.inMilliseconds),
       key: positionedKey,

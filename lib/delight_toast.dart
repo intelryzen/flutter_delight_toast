@@ -33,6 +33,16 @@ class DelightToastBar {
   /// area lets pointer events pass through to widgets behind it.
   final double? maxWidth;
 
+  /// Additional vertical offset from the top when [position] is
+  /// [DelightSnackbarPosition.top]. Applied outside [Dismissible] so pointer
+  /// events pass through the empty space to widgets behind the toast.
+  final double topOffset;
+
+  /// Additional vertical offset from the bottom when [position] is
+  /// [DelightSnackbarPosition.bottom]. Applied outside [Dismissible] so
+  /// pointer events pass through the empty space to widgets behind the toast.
+  final double bottomOffset;
+
   /// Info on each snackbar
   late final SnackBarInfo info;
 
@@ -44,7 +54,9 @@ class DelightToastBar {
         this.animationDuration = const Duration(milliseconds: 700),
         this.autoDismiss = false,
         this.animationCurve,
-        this.maxWidth})
+        this.maxWidth,
+        this.topOffset = 0.0,
+        this.bottomOffset = 0.0})
       : assert(
   snackbarDuration.inMilliseconds > animationDuration.inMilliseconds);
 
@@ -72,6 +84,8 @@ class DelightToastBar {
         getscaleFactor: () => calculateScaleFactor(_toastBars, this),
         snackbarDuration: snackbarDuration,
         maxWidth: maxWidth,
+        topOffset: topOffset,
+        bottomOffset: bottomOffset,
         onRemove: remove,
         child: builder.call(context),
       ),
