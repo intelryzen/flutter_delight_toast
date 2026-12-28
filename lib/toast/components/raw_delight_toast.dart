@@ -72,7 +72,7 @@ class RawDelightToastState extends State<RawDelightToast> {
             curve: widget.animationCurve ?? Curves.easeInOut,
             begin: Offset.zero,
             end: widget.snackbarPosition == DelightSnackbarPosition.top
-                ? const Offset(0, -3)
+                ? const Offset(0, -3.3)
                 : const Offset(0, 3),
           ),
       ],
