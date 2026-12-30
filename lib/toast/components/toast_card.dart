@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// ToastCard widget to display decent and rich looking snackbar
 class ToastCard extends StatelessWidget {
@@ -21,17 +21,20 @@ class ToastCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final theme = Theme.of(context);
     return Container(
       margin: const EdgeInsets.symmetric(horizontal: 20),
       decoration: BoxDecoration(
-          color: color ?? Theme.of(context).dialogBackgroundColor,
+          color: color ??
+              theme.dialogTheme.backgroundColor ??
+              theme.colorScheme.surface,
           borderRadius: BorderRadius.circular(15),
           boxShadow: [
             BoxShadow(
                 blurRadius: 10,
                 spreadRadius: 3,
                 offset: Offset.zero,
-                color: shadowColor ?? Colors.black.withOpacity(0.05))
+                color: shadowColor ?? Colors.black.withValues(alpha: 0.05))
           ]),
       child: ListTile(
         contentPadding: const EdgeInsets.all(7),

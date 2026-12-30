@@ -1,5 +1,5 @@
 import 'package:delightful_toast/delight_toast.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// The gap between stack of cards
 int gapBetweenCard = 15;

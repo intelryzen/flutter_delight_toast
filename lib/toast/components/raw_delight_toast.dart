@@ -1,6 +1,6 @@
 import 'package:delightful_toast/toast/utils/enums.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter_animate/flutter_animate.dart';
+import 'package:material_ui/material_ui.dart';
 
 class RawDelightToast extends StatefulWidget {
   final Widget child;

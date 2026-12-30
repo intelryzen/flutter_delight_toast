@@ -1,7 +1,7 @@
-import 'package:delightful_toast/toast/components/toast_card.dart';
 import 'package:delightful_toast/delight_toast.dart';
-import 'package:flutter/material.dart';
+import 'package:delightful_toast/toast/components/toast_card.dart';
 import 'package:flutter_animate/flutter_animate.dart';
+import 'package:material_ui/material_ui.dart';
 
 class DelightToast extends StatefulWidget {
   const DelightToast({super.key});

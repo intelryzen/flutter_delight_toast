@@ -4,7 +4,7 @@ library delightful_toast;
 import 'package:delightful_toast/toast/components/raw_delight_toast.dart';
 import 'package:delightful_toast/toast/utils/enums.dart';
 import 'package:delightful_toast/toast/utils/utils.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 List<DelightToastBar> _toastBars = [];
 
